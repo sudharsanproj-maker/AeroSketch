@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Air Canvas – Draw with Your Finger</title>
+  <meta name="description" content="Use your finger in the air to draw on a full-screen black canvas powered by MediaPipe hand tracking." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- Hidden webcam feed used for hand tracking -->
+  <video id="webcam" autoplay playsinline muted></video>
+
+  <!-- Mirror canvas (shows dim webcam behind for depth) -->
+  <canvas id="mirrorCanvas"></canvas>
+
+  <!-- Main drawing canvas -->
+  <canvas id="drawCanvas"></canvas>
+
+  <!-- Cursor dot following fingertip -->
+  <div id="cursor"></div>
+
+  <!-- Top UI Overlay -->
+  <header id="topBar">
+    <div id="appTitle">
+      <span class="title-icon">✍️</span>
+      <span>Air Canvas</span>
+    </div>
+    <div id="statusPill" class="status-loading">
+      <span class="status-dot"></span>
+      <span id="statusText">Loading Model…</span>
+    </div>
+  </header>
+
+  <!-- Bottom Controls -->
+  <div id="bottomBar">
+    <!-- Color Palette -->
+    <div id="colorPalette">
+      <button class="color-btn active" data-color="#00f5ff" style="--c:#00f5ff" title="Cyan" id="btn-cyan"></button>
+      <button class="color-btn" data-color="#ff2d78" style="--c:#ff2d78" title="Pink" id="btn-pink"></button>
+      <button class="color-btn" data-color="#39ff14" style="--c:#39ff14" title="Green" id="btn-green"></button>
+      <button class="color-btn" data-color="#ffae00" style="--c:#ffae00" title="Gold" id="btn-gold"></button>
+      <button class="color-btn" data-color="#bf5cff" style="--c:#bf5cff" title="Purple" id="btn-purple"></button>
+      <button class="color-btn" data-color="#ffffff" style="--c:#ffffff" title="White" id="btn-white"></button>
+    </div>
+
+    <!-- Brush Size -->
+    <div id="brushControls">
+      <label for="brushSize">Size</label>
+      <input type="range" id="brushSize" min="2" max="30" value="6" />
+      <span id="brushSizeValue">6</span>
+    </div>
+
+    <!-- Action Buttons -->
+    <div id="actionBtns">
+      <button id="undoBtn" title="Undo last stroke">↩ Undo</button>
+      <button id="clearBtn" title="Clear canvas">🗑 Clear</button>
+      <button id="saveBtn" title="Save image">💾 Save</button>
+    </div>
+  </div>
+
+  <!-- Camera Preview (bottom-left) -->
+  <div id="camPreview">
+    <div id="camPreviewHeader">
+      <span class="cam-dot"></span>
+      <span>Camera</span>
+    </div>
+    <video id="camPreviewVideo" autoplay playsinline muted></video>
+  </div>
+
+  <!-- Gesture Guide -->
+  <div id="gestureGuide">
+    <div class="gesture-item">
+      <span class="gesture-icon">👆</span>
+      <span>Point to hover</span>
+    </div>
+    <div class="gesture-item">
+      <span class="gesture-icon">🤏</span>
+      <span>Pinch to draw</span>
+    </div>
+    <div class="gesture-item">
+      <span class="gesture-icon">✌️</span>
+      <span>Peace to erase</span>
+    </div>
+  </div>
+
+  <!-- Loading Overlay -->
+  <div id="loadingOverlay">
+    <div id="loadingContent">
+      <div class="loader-ring"></div>
+      <h2>Initializing Air Canvas</h2>
+      <p>Loading hand tracking model…</p>
+    </div>
+  </div>
+
+  <!-- MediaPipe via CDN -->
+  <script type="module" src="script.js"></script>
+</body>
+</html>
